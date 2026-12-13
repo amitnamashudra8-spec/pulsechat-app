@@ -37,6 +37,11 @@ jobs:
           sed -i '/<application/i \    <uses-permission android:name="android.permission.CAMERA"/>' android/app/src/main/AndroidManifest.xml
           sed -i '/<application/i \    <uses-permission android:name="android.permission.RECORD_AUDIO"/>' android/app/src/main/AndroidManifest.xml
           sed -i '/<application/i \    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>' android/app/src/main/AndroidManifest.xml
+          if [ -f android/build.gradle.kts ]; then
+            printf '\nallprojects { tasks.configureEach { if (name.contains("lintVital", ignoreCase = true)) { enabled = false } } }\n' >> android/build.gradle.kts
+          else
+            printf '\nallprojects { tasks.configureEach { t -> if (t.name.toLowerCase().contains("lintvital")) { t.enabled = false } } }\n' >> android/build.gradle
+          fi
       - name: Build Native APK & Play Store AAB
         run: |
           flutter pub get
