@@ -19,6 +19,7 @@ jobs:
       - name: Setup Native Android & Logo
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+          curl -fSL -A "Mozilla/5.0" "https://i.ibb.co/nMZfwdMC/file-00000000d2648211be8b3635f8504939.png" -o assets/logo.png || convert -size 512x512 xc:'#0B141A' -fill '#21C063' -draw "circle 256,256 256,30" assets/logo.png
           cp lib/main.dart /tmp/main.dart
           cp pubspec.yaml /tmp/pubspec.yaml
           flutter create . --project-name pulsechat --org com.pulsechat.app --platforms android
